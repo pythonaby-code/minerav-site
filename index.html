@@ -1,0 +1,620 @@
+[06.03.2026 20:35] MrMiner: import React, { useMemo, useState } from "react";
+import { motion } from "framer-motion";
+import { Shield, Download, Sparkles, Lock, ScanSearch, Bug, UserCircle2, Mail, ChevronRight, CheckCircle2, Monitor, Rocket, FileWarning, Settings, Menu, X, Cpu, FolderLock, Activity, Globe, MessageSquare } from "lucide-react";
+
+const navItems = [
+  { label: "Features", href: "#features" },
+  { label: "Screens", href: "#screens" },
+  { label: "Accounts", href: "#accounts" },
+  { label: "Support", href: "#support" },
+  { label: "Download", href: "#download" },
+];
+
+const featureCards = [
+  {
+    title: "Heuristic Scanner",
+    description:
+      "Quick scan, full scan, and custom folder scan with suspicious path scoring, entropy checks, and report export.",
+    icon: ScanSearch,
+  },
+  {
+    title: "Autorun Inspection",
+    description:
+      "See exactly how startup persistence was created: Run, RunOnce, Startup folder, Scheduled Task, Service, Winlogon, or IFEO.",
+    icon: Activity,
+  },
+  {
+    title: "Quarantine Center",
+    description:
+      "Move suspicious files into quarantine, restore them later, or delete them permanently with metadata tracking.",
+    icon: FolderLock,
+  },
+  {
+    title: "Processes Panel",
+    description:
+      "Review running processes, memory usage, paths, and suspicious file locations in one clean dashboard.",
+    icon: Cpu,
+  },
+  {
+    title: "Google Accounts",
+    description:
+      "Sign in with Google, keep a saved session, and attach reports or preferences to a user profile.",
+    icon: UserCircle2,
+  },
+  {
+    title: "Glass Interface",
+    description:
+      "A blue neon glass design inspired directly by MinerAV V4 with futuristic cards and clean sections.",
+    icon: Sparkles,
+  },
+];
+
+const screenCards = [
+  {
+    title: "Scanner",
+    subtitle: "Quick and full analysis",
+    rows: [
+      ["82", "loader.exe", "Temp path + high entropy"],
+      ["67", "taskhost_patch.cmd", "Script in AppData"],
+      ["41", "discord_cache_tool.exe", "Unsigned file"],
+    ],
+  },
+  {
+    title: "Autorun",
+    subtitle: "See the startup method",
+    rows: [
+      ["75", "Winlogon", "userinit_extra.exe"],
+      ["64", "Scheduled Task", "Chrome Updater Host"],
+      ["59", "HKCU Run", "temp_helper.exe"],
+    ],
+  },
+  {
+    title: "Quarantine",
+    subtitle: "Restore or remove later",
+    rows: [
+      ["2026-03-06", "xm_patch.exe", "Restore"],
+      ["2026-03-05", "hostfix.cmd", "Delete"],
+      ["2026-03-05", "runhelper.vbs", "Restore"],
+    ],
+  },
+];
+
+const plans = [
+  {
+    name: "Free",
+    price: "$0",
+    desc: "For testing MinerAV UI and local scans.",
+    features: ["Quick scan", "Autorun viewer", "Process list", "Manual reports"],
+    cta: "Start Free",
+  },
+  {
+    name: "Plus",
+    price: "$9",
+    desc: "For personal systems and account sync.",
+    features: ["Everything in Free", "Google account login", "Saved reports", "Priority updates"],
+    cta: "Get Plus",
+    featured: true,
+  },
+  {
+    name: "Pro",
+    price: "$19",
+    desc: "For advanced monitoring and future cloud tools.",
+    features: ["Everything in Plus", "Multi-device profiles", "Team admin ready", "Extended history"],
+    cta: "Get Pro",
+  },
+];
+
+const faq = [
+  {
+    q: "Can MinerAV support Google sign-in?",
+    a: "Yes. The website and app can include Google OAuth so users log in with their Google account and keep a saved session.",
+  },
+  {
+    q: "Can this site be turned into a real download portal?",
+    a: "Yes. It can be expanded with release notes, update history, download builds, activation, and account pages.",
+  },
+  {
+    q: "Can the design match the app exactly?",
+    a: "Yes. The layout can be adjusted to mirror the MinerAV V4 glass menu and dashboard even more closely.",
+  },
+];
+
+function GlowOrb({ className = "" }) {
+  return <div className={`pointer-events-none absolute rounded-full blur-3xl ${className}`} />;
+}
+
+function GlassCard({ children, className = "" }) {
+  return (
+    <div className={`rounded-[28px] border border-white/10 bg-white/5 shadow-2xl shadow-blue-950/20 backdrop-blur-xl ${className}`}>
+[06.03.2026 20:35] MrMiner: {children}
+    </div>
+  );
+}
+
+function SectionHeading({ eyebrow, title, desc }) {
+  return (
+    <div className="max-w-2xl">
+      <div className="mb-3 inline-flex rounded-full border border-blue-400/20 bg-blue-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-blue-200">
+        {eyebrow}
+      </div>
+      <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">{title}</h2>
+      <p className="mt-4 text-base leading-7 text-slate-300">{desc}</p>
+    </div>
+  );
+}
+
+export default function MinerAVWebsite() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState("Plus");
+  const activePlan = useMemo(() => plans.find((p) => p.name === selectedPlan) ?? plans[1], [selectedPlan]);
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-white">
+      <div className="fixed inset-0 -z-10 overflow-hidden bg-[linear-gradient(to_bottom,#020617,#081226,#0f172a)]">
+        <GlowOrb className="left-[-80px] top-[80px] h-72 w-72 bg-blue-500/20" />
+        <GlowOrb className="right-[-80px] top-[120px] h-80 w-80 bg-cyan-400/15" />
+        <GlowOrb className="bottom-[-80px] left-[18%] h-96 w-96 bg-indigo-500/10" />
+      </div>
+
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/70 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-blue-400/30 bg-blue-400/10 text-blue-200 shadow-lg shadow-blue-500/10">
+              <Shield className="h-5 w-5" />
+            </div>
+            <div>
+              <div className="text-lg font-semibold tracking-wide">MinerAV</div>
+              <div className="text-xs text-slate-400">V4 Security Utility</div>
+            </div>
+          </div>
+
+          <nav className="hidden items-center gap-6 md:flex">
+            {navItems.map((item) => (
+              <a key={item.label} href={item.href} className="text-sm text-slate-300 transition hover:text-white">
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="hidden md:flex items-center gap-3">
+            <button className="rounded-2xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-white transition hover:bg-white/10">
+              Sign in
+            </button>
+            <a href="#download" className="rounded-2xl bg-blue-500 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-blue-500/30 transition hover:bg-blue-400">
+              Download
+            </a>
+          </div>
+
+          <button
+            onClick={() => setMobileOpen((v) => !v)}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/10 bg-white/5 md:hidden"
+            aria-label="Toggle menu"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+
+        {mobileOpen && (
+          <div className="border-t border-white/10 bg-slate-950/90 px-5 py-4 md:hidden">
+            <div className="flex flex-col gap-3">
+              {navItems.map((item) => (
+                <a key={item.label} href={item.href} className="text-sm text-slate-300" onClick={() => setMobileOpen(false)}>
+                  {item.label}
+                </a>
+              ))}
+              <div className="mt-3 flex gap-3">
+                <button className="rounded-2xl border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-white">Sign in</button>
+                <a href="#download" className="rounded-2xl bg-blue-500 px-4 py-2 text-sm font-semibold text-white">Download</a>
+              </div>
+            </div>
+          </div>
+        )}
+      </header>
+
+      <main>
+        <section className="mx-auto max-w-7xl px-5 pb-16 pt-14 sm:px-6 lg:px-8 lg:pb-24 lg:pt-20">
+          <div className="grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr]">
+[06.03.2026 20:35] MrMiner: <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55 }}>
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-400/20 bg-blue-400/10 px-4 py-1.5 text-sm text-blue-200">
+                <Rocket className="h-4 w-4" />
+                MinerAV website concept for your antivirus
+              </div>
+              <h1 className="max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+                A full website for <span className="text-blue-300">MinerAV</span> with downloads, accounts, support, and a glass-style identity.
+              </h1>
+              <p className="mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
+                This site is designed to look like the MinerAV V4 app: deep blue glass panels, neon highlights, dashboard previews, and space for Google sign-in, release builds, pricing, support, and future updates.
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-4">
+                <a href="#download" className="inline-flex items-center gap-2 rounded-2xl bg-blue-500 px-6 py-3 text-sm font-semibold text-white shadow-xl shadow-blue-500/30 transition hover:bg-blue-400">
+                  <Download className="h-4 w-4" />
+                  Download MinerAV
+                </a>
+                <a href="#accounts" className="inline-flex items-center gap-2 rounded-2xl border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
+                  <UserCircle2 className="h-4 w-4" />
+                  View Account System
+                </a>
+              </div>
+
+              <div className="mt-10 grid gap-4 sm:grid-cols-3">
+                {[
+                  ["Google Login", "Account-ready"],
+                  ["Glass UI", "V4 style"],
+                  ["Support Hub", "Downloads + help"],
+                ].map(([big, small]) => (
+                  <GlassCard key={big} className="p-4">
+                    <div className="text-xl font-bold text-blue-200">{big}</div>
+                    <div className="mt-1 text-sm text-slate-400">{small}</div>
+                  </GlassCard>
+                ))}
+              </div>
+            </motion.div>
+
+            <motion.div initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}>
+              <GlassCard className="relative overflow-hidden p-5">
+                <div className="absolute -right-12 top-10 h-36 w-36 rounded-full bg-blue-500/15 blur-3xl" />
+                <div className="absolute left-8 top-0 h-24 w-24 rounded-full bg-cyan-400/10 blur-2xl" />
+                <div className="rounded-[24px] border border-white/10 bg-slate-950/75 p-5">
+                  <div className="mb-4 flex items-center justify-between">
+                    <div>
+                      <div className="text-2xl font-semibold">MinerAV Dashboard</div>
+                      <div className="text-sm text-slate-400">Website preview matching the app</div>
+                    </div>
+                    <div className="rounded-xl border border-blue-400/30 bg-blue-500/10 px-3 py-1 text-sm text-blue-200">Online</div>
+                  </div>
+
+                  <div className="grid gap-4 lg:grid-cols-[220px_1fr]">
+                    <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                      <div className="mb-3 text-sm font-semibold text-slate-300">Menu</div>
+                      <div className="space-y-2 text-sm">
+                        {["Autorun", "Processes", "Scanner", "Quarantine", "Settings"].map((item, i) => (
+                          <div key={item} className={`rounded-xl px-3 py-2 ${i === 2 ? "bg-blue-500/20 text-white ring-1 ring-blue-400/30" : "bg-white/5 text-slate-300"}`}>
+                            {item}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+[06.03.2026 20:35] MrMiner: <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                      <div className="mb-4 flex flex-wrap gap-2">
+                        {["Quick Scan", "Full Scan", "Choose Folder", "Export Report"].map((item) => (
+                          <div key={item} className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-white">
+                            {item}
+                          </div>
+                        ))}
+                      </div>
+                      <div className="mb-4 h-3 rounded-full bg-white/10">
+                        <div className="h-3 w-[58%] rounded-full bg-blue-400" />
+                      </div>
+                      <div className="space-y-2 text-sm">
+                        <div className="grid grid-cols-[72px_1fr_1fr] rounded-xl bg-white/5 px-3 py-2 text-slate-400">
+                          <div>Risk</div>
+                          <div>File</div>
+                          <div>Reason</div>
+                        </div>
+                        <div className="grid grid-cols-[72px_1fr_1fr] rounded-xl bg-red-500/10 px-3 py-2">
+                          <div className="font-semibold text-red-300">82</div>
+                          <div>loader.exe</div>
+                          <div className="text-slate-300">Temp path + high entropy</div>
+                        </div>
+                        <div className="grid grid-cols-[72px_1fr_1fr] rounded-xl bg-amber-500/10 px-3 py-2">
+                          <div className="font-semibold text-amber-300">67</div>
+                          <div>taskhost_patch.cmd</div>
+                          <div className="text-slate-300">Script in AppData</div>
+                        </div>
+                        <div className="grid grid-cols-[72px_1fr_1fr] rounded-xl bg-white/5 px-3 py-2">
+                          <div className="font-semibold text-slate-300">41</div>
+                          <div>discord_cache_tool.exe</div>
+                          <div className="text-slate-300">Unsigned file</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </GlassCard>
+            </motion.div>
+          </div>
+        </section>
+
+        <section id="features" className="mx-auto max-w-7xl px-5 py-16 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="Features"
+            title="Everything your antivirus website should explain clearly"
+            desc="This layout is built to present MinerAV like a real product: what it detects, how quarantine works, what startup methods it inspects, and how users sign in and download builds."
+          />
+
+          <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+            {featureCards.map((item, idx) => {
+              const Icon = item.icon;
+              return (
+                <motion.div
+                  key={item.title}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: idx * 0.04 }}
+                >
+                  <GlassCard className="h-full p-6">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-blue-400/20 bg-blue-400/10 text-blue-200">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h3 className="mt-5 text-xl font-semibold">{item.title}</h3>
+                    <p className="mt-3 text-sm leading-7 text-slate-400">{item.description}</p>
+                  </GlassCard>
+                </motion.div>
+              );
+            })}
+          </div>
+        </section>
+
+        <section id="screens" className="border-y border-white/10 bg-white/[0.03]">
+          <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 lg:px-8">
+            <SectionHeading
+              eyebrow="Screens"
+              title="Preview the app sections right on the website"
+[06.03.2026 20:35] MrMiner: desc="These cards mimic the Scanner, Autorun, and Quarantine views so the site immediately feels connected to the app you are building."
+            />
+
+            <div className="mt-10 grid gap-6 lg:grid-cols-3">
+              {screenCards.map((card) => (
+                <GlassCard key={card.title} className="overflow-hidden p-0">
+                  <div className="border-b border-white/10 bg-slate-950/60 px-6 py-5">
+                    <div className="text-lg font-semibold">{card.title}</div>
+                    <div className="mt-1 text-sm text-slate-400">{card.subtitle}</div>
+                  </div>
+                  <div className="p-6">
+                    <div className="grid grid-cols-3 gap-2 rounded-xl bg-white/5 px-3 py-2 text-xs uppercase tracking-wide text-slate-400">
+                      <div>Col 1</div>
+                      <div>Col 2</div>
+                      <div>Col 3</div>
+                    </div>
+                    <div className="mt-3 space-y-2">
+                      {card.rows.map((row, i) => (
+                        <div key={i} className={`grid grid-cols-3 gap-2 rounded-xl px-3 py-3 text-sm ${i === 0 ? "bg-blue-500/10" : "bg-white/5"}`}>
+                          <div className="font-medium text-blue-200">{row[0]}</div>
+                          <div className="text-slate-200">{row[1]}</div>
+                          <div className="text-slate-400">{row[2]}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </GlassCard>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="accounts" className="mx-auto max-w-7xl px-5 py-16 sm:px-6 lg:px-8">
+          <div className="grid gap-8 lg:grid-cols-[1fr_0.95fr]">
+            <div>
+              <SectionHeading
+                eyebrow="Accounts"
+                title="Google sign-in area for MinerAV users"
+                desc="If you want the app to support Google accounts, the site can explain sign-in, session storage, account profiles, release access, and future cloud features."
+              />
+
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
+                {[
+                  [Mail, "Google login", "Sign in with one click and keep a saved session."],
+                  [Lock, "Session storage", "Profile, email, and login state can be stored safely."],
+                  [Globe, "Web portal", "Users can view downloads and device history online."],
+                  [MessageSquare, "Support access", "Attach support tickets to a signed-in user profile."],
+                ].map(([Icon, title, desc]) => (
+                  <GlassCard key={title} className="p-5">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-blue-400/20 bg-blue-400/10 text-blue-200">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div className="mt-4 text-lg font-semibold">{title}</div>
+                    <div className="mt-2 text-sm leading-6 text-slate-400">{desc}</div>
+                  </GlassCard>
+                ))}
+              </div>
+            </div>
+
+            <GlassCard className="p-6">
+              <div className="rounded-[24px] border border-white/10 bg-slate-950/70 p-6">
+                <div className="flex items-center gap-4">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-3xl border border-blue-400/20 bg-blue-400/10 text-blue-200">
+                    <UserCircle2 className="h-8 w-8" />
+                  </div>
+                  <div>
+                    <div className="text-xl font-semibold">Account Preview</div>
+                    <div className="text-sm text-slate-400">Example profile card for MinerAV users</div>
+                  </div>
+                </div>
+
+                <div className="mt-6 space-y-3">
+                  {[
+                    ["Name", "Alex Miner"],
+                    ["Email", "alex@example.com"],
+                    ["Plan", activePlan.
+[06.03.2026 20:35] MrMiner: name],
+                    ["Session", "Google connected"],
+                  ].map(([label, value]) => (
+                    <div key={label} className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm">
+                      <span className="text-slate-400">{label}</span>
+                      <span className="font-medium text-white">{value}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-6 flex gap-3">
+                  <button className="rounded-2xl bg-blue-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/30 transition hover:bg-blue-400">
+                    Sign in with Google
+                  </button>
+                  <button className="rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
+                    Manage Profile
+                  </button>
+                </div>
+              </div>
+            </GlassCard>
+          </div>
+        </section>
+
+        <section className="border-y border-white/10 bg-white/[0.03]">
+          <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 lg:px-8">
+            <SectionHeading
+              eyebrow="Plans"
+              title="Room for pricing or activation plans"
+              desc="If you want MinerAV to look like a serious product, the site can include free, plus, and pro plans for downloads, accounts, and future cloud tools."
+            />
+
+            <div className="mt-10 grid gap-6 lg:grid-cols-[0.68fr_1.32fr]">
+              <GlassCard className="p-6">
+                <div className="text-sm uppercase tracking-[0.2em] text-blue-200">Selected plan</div>
+                <div className="mt-4 text-3xl font-bold">{activePlan.name}</div>
+                <div className="mt-2 text-5xl font-bold text-blue-300">{activePlan.price}</div>
+                <p className="mt-4 text-sm leading-7 text-slate-400">{activePlan.desc}</p>
+                <div className="mt-6 space-y-3">
+                  {activePlan.features.map((item) => (
+                    <div key={item} className="flex items-start gap-3 text-sm text-slate-300">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 text-blue-300" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+                <button className="mt-8 inline-flex items-center gap-2 rounded-2xl bg-blue-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-400">
+                  {activePlan.cta}
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </GlassCard>
+
+              <div className="grid gap-6 md:grid-cols-3">
+                {plans.map((plan) => (
+                  <button
+                    key={plan.name}
+                    onClick={() => setSelectedPlan(plan.name)}
+                    className="text-left"
+                  >
+                    <GlassCard className={`h-full p-6 transition ${selectedPlan === plan.name ? "ring-2 ring-blue-400/50" : ""}`}>
+                      <div className="flex items-start justify-between gap-4">
+                        <div>
+                          <div className="text-xl font-semibold">{plan.name}</div>
+                          <div className="mt-2 text-4xl font-bold text-blue-300">{plan.price}</div>
+                        </div>
+                        {plan.featured && (
+                          <span className="rounded-full border border-blue-400/20 bg-blue-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-blue-200">
+                            Popular
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-4 text-sm leading-7 text-slate-400">{plan.desc}</p>
+                      <div className="mt-6 space-y-3">
+                        {plan.features.map((item) => (
+[06.03.2026 20:35] MrMiner: <div key={item} className="flex items-start gap-3 text-sm text-slate-300">
+                            <CheckCircle2 className="mt-0.5 h-4 w-4 text-blue-300" />
+                            <span>{item}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </GlassCard>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="support" className="mx-auto max-w-7xl px-5 py-16 sm:px-6 lg:px-8">
+          <div className="grid gap-8 lg:grid-cols-[1fr_0.95fr]">
+            <div>
+              <SectionHeading
+                eyebrow="Support"
+                title="A proper help center for your antivirus"
+                desc="The site can include setup guides, FAQ, account help, troubleshooting, release notes, and a contact form."
+              />
+              <div className="mt-8 space-y-4">
+                {faq.map((item) => (
+                  <GlassCard key={item.q} className="p-5">
+                    <div className="text-lg font-semibold">{item.q}</div>
+                    <div className="mt-2 text-sm leading-7 text-slate-400">{item.a}</div>
+                  </GlassCard>
+                ))}
+              </div>
+            </div>
+
+            <GlassCard className="p-6">
+              <div className="rounded-[24px] border border-white/10 bg-slate-950/70 p-6">
+                <div className="mb-6 flex items-center gap-3">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-blue-400/20 bg-blue-400/10 text-blue-200">
+                    <Bug className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <div className="text-lg font-semibold">Contact Support</div>
+                    <div className="text-sm text-slate-400">Website form mockup</div>
+                  </div>
+                </div>
+
+                <div className="grid gap-4">
+                  {[
+                    "Email address",
+                    "Issue type",
+                    "Message",
+                  ].map((label, i) => (
+                    <div key={label} className={`rounded-2xl border border-white/10 bg-white/5 px-4 ${i === 2 ? "py-5" : "py-3"} text-sm text-slate-500`}>
+                      {label}
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-5 flex flex-wrap gap-3">
+                  <button className="rounded-2xl bg-blue-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/30 transition hover:bg-blue-400">
+                    Send Request
+                  </button>
+                  <button className="rounded-2xl border border-white/10 bg-white/5 px-5 py-3 text-sm font-semibold text-white transition hover:bg-white/10">
+                    Open Discord
+                  </button>
+                </div>
+              </div>
+            </GlassCard>
+          </div>
+        </section>
+
+        <section id="download" className="mx-auto max-w-7xl px-5 pb-20 pt-2 sm:px-6 lg:px-8 lg:pb-24">
+          <GlassCard className="overflow-hidden p-0">
+            <div className="grid gap-6 bg-[linear-gradient(135deg,rgba(37,99,235,0.25),rgba(15,23,42,0.95))] p-8 sm:p-10 lg:grid-cols-[1fr_auto] lg:items-center">
+              <div>
+                <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-blue-100">
+                  <Download className="h-3.5 w-3.5" />
+                  Download Section
+                </div>
+                <h2 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">Turn this into the real MinerAV website</h2>
+                <p className="mt-4 max-w-2xl text-base leading-7 text-slate-200">
+                  I can expand this into a complete site with a real download page, Google sign-in screen, changelog, screenshots, support center, and dashboard pages for your antivirus.
+[06.03.2026 20:35] MrMiner: </p>
+              </div>
+              <div className="flex flex-wrap gap-3 lg:justify-end">
+                <button className="rounded-2xl bg-white px-6 py-3 text-sm font-semibold text-slate-900 transition hover:opacity-90">
+                  Publish Landing Page
+                </button>
+                <button className="rounded-2xl border border-white/15 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/15">
+                  Add More Pages
+                </button>
+              </div>
+            </div>
+          </GlassCard>
+        </section>
+      </main>
+
+      <footer className="border-t border-white/10 bg-slate-950/70 py-8 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 text-sm text-slate-400 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+          <div className="flex items-center gap-3">
+            <div className="flex h-9 w-9 items-center justify-center rounded-2xl border border-blue-400/20 bg-blue-400/10 text-blue-200">
+              <Shield className="h-4 w-4" />
+            </div>
+            <div>
+              <div className="font-medium text-slate-200">MinerAV</div>
+              <div className="text-xs text-slate-500">Antivirus website concept</div>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-4">
+            <a href="#features" className="hover:text-white">Features</a>
+            <a href="#accounts" className="hover:text-white">Accounts</a>
+            <a href="#support" className="hover:text-white">Support</a>
+            <a href="#download" className="hover:text-white">Download</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
